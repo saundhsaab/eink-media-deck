@@ -115,6 +115,9 @@
     <Compile Include="Controls\SettingsView.xaml.cs">
       <DependentUpon>SettingsView.xaml</DependentUpon>
     </Compile>
+        <Compile Include="Controls\RetroDeckView.xaml.cs">
+      <DependentUpon>RetroDeckView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controls\NowPlayingMenu.xaml.cs">
       <DependentUpon>NowPlayingMenu.xaml</DependentUpon>
     </Compile>
@@ -320,6 +323,10 @@
     <Page Include="Controls\SettingsView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+        <Page Include="Controls\RetroDeckView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Controls\NowPlayingMenu.xaml">
       <Generator>MSBuild:Compile</Generator>

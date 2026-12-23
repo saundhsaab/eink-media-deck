@@ -1,0 +1,39 @@
+name: Build Lumia ARM APPX
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, dev ]
+
+jobs:
+  build_appx:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore BouncyCastle NuGet Package
+        run: |
+          if (-not (Test-Path "packages\\Portable.BouncyCastle.1.8.5\\lib\\net40\\BouncyCastle.Crypto.dll")) {
+            New-Item -ItemType Directory -Path "packages\\Portable.BouncyCastle.1.8.5" -Force | Out-Null
+            $nupkg = "$env:RUNNER_TEMP\\portable.bouncycastle.1.8.5.zip"
+            Invoke-WebRequest -Uri "https://api.nuget.org/v3-flatcontainer/portable.bouncycastle/1.8.5/portable.bouncycastle.1.8.5.nupkg" -OutFile $nupkg
+            Expand-Archive -Path $nupkg -DestinationPath "packages\\Portable.BouncyCastle.1.8.5" -Force
+          }
+
+      - name: Build ARM APPX
+        run: |
+          msbuild YTMusicWP.sln /t:Build /p:Configuration=Release /p:Platform=ARM /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /v:m
+
+      - name: Upload APPX Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: YTMusicWP-Deck-ARM
+          path: |
+            **/AppPackages/**/*.appx*
+            **/bin/ARM/Release/*.appx*
+          if-no-files-found: warn

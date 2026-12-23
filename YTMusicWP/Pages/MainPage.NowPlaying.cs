@@ -1,3 +1,4 @@
+using Windows.Graphics.Display;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -224,6 +225,16 @@ namespace YTMusicWP
                 UpdateStatusBarColor(false, animate: false);
                 RestoreSearchBoxFocus();
             }
+        }
+
+        private bool _isDeckMode = false;
+
+        private void DeckToggleBtn_Click(object sender, RoutedEventArgs e)
+        {
+            _isDeckMode = !_isDeckMode;
+            DisplayInformation.AutoRotationPreferences = _isDeckMode
+                ? DisplayOrientations.Landscape
+                : DisplayOrientations.Portrait;
         }
 
         private void OpenNowPlayingMenu_Click(object sender, RoutedEventArgs e)

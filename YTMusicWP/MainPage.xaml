@@ -1963,9 +1963,14 @@
                             </Border>
                         </StackPanel>
                     </StackPanel>
-                    <Button Grid.Column="2" Click="OpenNowPlayingMenu_Click" Style="{StaticResource IconButtonStyle}" Background="#01000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="More options">
-                        <Viewbox Width="22" Height="22"><Path Data="M12,16A2,2 0 0,1 10,14A2,2 0 0,1 12,12A2,2 0 0,1 14,14A2,2 0 0,1 12,16M12,10A2,2 0 0,1 10,8A2,2 0 0,1 12,6A2,2 0 0,1 14,8A2,2 0 0,1 12,10M12,22A2,2 0 0,1 10,20A2,2 0 0,1 12,18A2,2 0 0,1 14,20A2,2 0 0,1 12,22Z" Fill="White"/></Viewbox>
-                    </Button>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Stretch">
+                        <Button x:Name="DeckToggleBtn" Click="DeckToggleBtn_Click" Style="{StaticResource IconButtonStyle}" Background="#01000000" Width="40" VerticalAlignment="Stretch" AutomationProperties.Name="Toggle horizontal deck mode">
+                            <Viewbox Width="20" Height="20"><Path Data="M16.48,2.52C19.7,4.26 22.02,7.47 22.45,11.27H20.94C20.48,7.96 18.23,5.23 15.17,3.96L16.48,2.52M7.52,21.48C4.3,19.74 1.98,16.53 1.55,12.73H3.06C3.52,16.04 5.77,18.77 8.83,20.04L7.52,21.48M10,7H20A2,2 0 0,1 22,9V15A2,2 0 0,1 20,17H10A2,2 0 0,1 8,15V9A2,2 0 0,1 10,7M10,9V15H20V9H10Z" Fill="White"/></Viewbox>
+                        </Button>
+                        <Button Click="OpenNowPlayingMenu_Click" Style="{StaticResource IconButtonStyle}" Background="#01000000" Width="40" VerticalAlignment="Stretch" AutomationProperties.Name="More options">
+                            <Viewbox Width="22" Height="22"><Path Data="M12,16A2,2 0 0,1 10,14A2,2 0 0,1 12,12A2,2 0 0,1 14,14A2,2 0 0,1 12,16M12,10A2,2 0 0,1 10,8A2,2 0 0,1 12,6A2,2 0 0,1 14,8A2,2 0 0,1 12,10M12,22A2,2 0 0,1 10,20A2,2 0 0,1 12,18A2,2 0 0,1 14,20A2,2 0 0,1 12,22Z" Fill="White"/></Viewbox>
+                        </Button>
+                    </StackPanel>
                 </Grid>
                 <Pivot x:Name="NowPlayingPivot" Grid.Row="1" Canvas.ZIndex="20" Style="{StaticResource HeaderlessPivotStyle}" Foreground="White" Margin="0" SelectionChanged="NowPlayingPivot_SelectionChanged">
                     <Pivot.Resources>
