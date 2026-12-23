@@ -61,6 +61,12 @@ namespace YTMusicWP.Tests
             { Key("SettingsView.xaml", "fm"), "the Last.fm mark" },
             { Key("SettingsView.xaml", "Last.fm"), "a brand name" },
             { Key("SettingsView.xaml", "YTMusicWP"), "the app's own name" },
+            { Key("RetroDeckView.xaml", "Queue"), "retro deck static label" },
+            { Key("RetroDeckView.xaml", "Liked"), "retro deck static label" },
+            { Key("RetroDeckView.xaml", "Devices"), "retro deck static label" },
+            { Key("RetroDeckView.xaml", "Settings"), "retro deck static label" },
+            { Key("RetroDeckView.xaml", "♪ Music Makes Life Better ♪"), "retro deck footer tagline" },
+            { Key("RetroDeckView.xaml", "▶ Now Playing"), "retro deck status badge" },
         };
 
         private static string Key(string file, string literal)
